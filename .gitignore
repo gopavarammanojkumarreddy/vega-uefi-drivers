@@ -1,0 +1,6 @@
+*.efi
+*.lib
+*.obj
+*.pdb
+Build/
+new.c
