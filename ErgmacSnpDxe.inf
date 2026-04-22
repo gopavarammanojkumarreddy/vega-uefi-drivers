@@ -1,0 +1,59 @@
+## @file
+#  ErgmacSnpDxe.inf  –  Module descriptor for the ERGMAC Simple Network Protocol driver.
+#
+#  Exposes EFI_SIMPLE_NETWORK_PROTOCOL over the C-DAC ERGMAC Gigabit Ethernet
+#  MAC IP Core present in the Vega SoC.  The driver installs SNP directly
+#  from its entry point (DXE_DRIVER model) rather than via Driver Binding,
+#  because the hardware sits at a fixed MMIO address with no discoverable bus.
+#
+#  To add this driver to your platform:
+#    1. Add it to [Components] in your platform .dsc:
+#         MyPlatformPkg/Drivers/ErgmacSnpDxe/ErgmacSnpDxe.inf
+#    2. Add it to [FV.DXEFV] in your platform .fdf:
+#         INF MyPlatformPkg/Drivers/ErgmacSnpDxe/ErgmacSnpDxe.inf
+#    3. Enable the upper network stack in your .dsc (MnpDxe, Dhcp4Dxe, etc.)
+#         see NetworkPkg/NetworkPkg.dsc.inc for the full list.
+##
+
+[Defines]
+  INF_VERSION     = 0x00010017
+  BASE_NAME       = ErgmacSnpDxe
+  FILE_GUID       = 3F2A1B4C-8D7E-4F0A-9C5B-1E6D2A3B4C5D
+  MODULE_TYPE     = DXE_DRIVER
+  VERSION_STRING  = 1.0
+  ENTRY_POINT     = ErgmacSnpEntryPoint
+
+[Sources]
+  //ErgmacSnpDxe.c
+  new.c
+  ErgmacSnpDxe.h
+  GmacRegs.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  NetworkPkg/NetworkPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint       # provides ErgmacSnpEntryPoint linkage
+  UefiLib                    # EFI_SIMPLE_NETWORK_PROTOCOL helpers, ASSERT macros
+  UefiBootServicesTableLib   # gBS, gST
+  BaseLib                    # MIN(), SIGNATURE_32(), etc.
+  BaseMemoryLib              # CopyMem, ZeroMem, SetMem
+  MemoryAllocationLib        # AllocateZeroPool, FreePool
+  DebugLib                   # DEBUG(), ASSERT()
+  TimerLib                   # MicroSecondDelay()
+  NetLib                     # NET_ETHER_ADDR_LEN, NET_IFTYPE_ETHERNET
+  DevicePathLib              # SetDevicePathEndNode (used indirectly)
+
+[Protocols]
+  gEfiSimpleNetworkProtocolGuid   ## PRODUCES
+  gEfiDevicePathProtocolGuid      ## PRODUCES
+
+[Guids]
+
+[Pcd]
+
+[Depex]
+  # No firmware-volume dependencies; hardware is always present on this SoC.
+  TRUE
