@@ -36,7 +36,7 @@
     ERGMAC User Guide, C-DAC, July 2018.
     UEFI Specification 2.10, §24 Simple Network Protocol.
 **/
-
+// this is gmac without dma 
 #include "ErgmacSnpDxe.h"
 
 // ═══════════════════════════════════════════════════════════════════════════
